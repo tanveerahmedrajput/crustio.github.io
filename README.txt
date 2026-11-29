@@ -1,11 +1,10 @@
-CRUSTIO one-page website (static, no build step)
+CRUSTIO website (static, no build step)
 
-UPLOAD: put everything in this folder directly inside public_html (or your GitHub Pages repo root) so index.html is at the top.
-Open https://crustio.co to check.
+UPLOAD: unzip, then upload all the files and folders to the root of your hosting
+(public_html or the GitHub Pages repo root) so index.html is at the top level.
 
-EDIT
-- Prices, flavours, deals, branches, social links: top of js/app.js
-- Opening hours: search HRS in js/app.js (currently "To be confirmed")
-- Per-item photos: search IMG in js/app.js, e.g. IMG["Zinger Burger"]="images/zinger.jpg"
-- Hero slides: search SL in js/app.js
-- Orders go to the selected branch's WhatsApp number (BRANCHES, field wa)
+EDIT (top of js/app.js)
+- Prices, flavours, deals: PIZZAS, BURGERS, PASTA, SANDS, APPS, DEALS
+- Branches (phone, WhatsApp number, map link): BRANCHES
+- Order timing: OPEN_H, CLOSE_H, HRS. Set ENFORCE=false to allow orders at any hour.
+- Food photos: images/food/
