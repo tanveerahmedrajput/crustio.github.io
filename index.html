@@ -55,7 +55,17 @@
 
 <main class="wrap">
   <h1 style="position:absolute;left:-9999px">CRUSTIO menu: pizzas, burgers, pasta, sandwiches, appetizers and deals</h1>
-  <a class="hero" href="#c-burgers" data-go="burgers" aria-label="Double Decker Burger, order now"><picture><source media="(max-width:600px)" srcset="images/hero-mobile.webp"><img src="images/hero.webp" alt="Double Decker Burger: twice the crunch, double the flavor" width="1600" height="592" fetchpriority="high"></picture></a>
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured">
+    <div class="hs">
+      <a class="hsl on" href="#c-burgers" data-go="burgers"><img src="images/banner1.webp" alt="Double Decker Burger" width="1600" height="592" fetchpriority="high"></a>
+      <a class="hsl" href="#c-appetizers" data-go="appetizers"><img src="images/banner2.webp" alt="Tortilla Wrap" width="1600" height="592" loading="lazy"></a>
+      <a class="hsl" href="#c-pizzas" data-go="pizzas"><img src="images/banner3.webp" alt="Crown Crust Pizza" width="1600" height="592" loading="lazy"></a>
+      <a class="hsl" href="#c-pasta" data-go="pasta"><img src="images/banner4.webp" alt="Special Pasta" width="1600" height="592" loading="lazy"></a>
+    </div>
+    <button class="har hl" id="hp" aria-label="Previous banner">‹</button>
+    <button class="har hr" id="hn" aria-label="Next banner">›</button>
+    <div class="hdots" id="hd"></div>
+  </section>
   <div class="cwrap"><nav class="cbar" id="cbar" aria-label="Browse categories"></nav><button class="cn" id="cnx" aria-label="Scroll categories"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="search"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="q" type="search" placeholder="Search for Zinger, Fajita, Pasta" aria-label="Search the menu"><button id="qg" aria-label="Go to first result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   <section id="pop"><div class="sech"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2s5 4.5 5 9.5a5 5 0 01-10 0c0-1.7.7-3 1.6-4C9 9 10 10 11 10c0-3 1-5.5 1-8z"/></svg><h2>Popular Items<small>Most ordered right now</small></h2></div><div class="grid" id="pg"></div></section>
@@ -64,7 +74,7 @@
 </main>
 
 <footer>
-  <svg class="drip" data-drip aria-hidden="true"></svg>
+  <svg class="drip" viewBox="0 0 1600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1600V34C1300 74 1100 0 800 34S300 64 0 34Z"/></svg>
   <div class="wrap">
     <div class="fg">
       <div><img class="lg" src="images/logo.webp" alt="CRUSTIO Pizza &amp; Burger House" width="170" height="170"><p>Crave it. Taste it. Love it.</p><p style="margin-top:8px">Dine in, delivery, take away and birthday celebrations at all 3 branches.</p><div style="margin-top:10px" id="soc"></div></div>
