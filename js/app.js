@@ -42,9 +42,9 @@ var DEALS=[
 /* Branches. map = Google Maps directions link (opens the route from the visitor's location). */
 function dir(q){return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(q)}
 var BRANCHES=[
- {no:"1",short:"Samejabad",name:"Near Sabzi Mandi, Samejabad",tel:"0308-7383000",wa:"923087383000",map:dir("Near Sabzi Mandi, Samejabad, Multan")},
- {no:"2",short:"Bahawalpur Bypass",name:"Opposite Total Pump, Near Bahawalpur Bypass Chowk",tel:"0309-7383000",wa:"923097383000",map:dir("Total Pump, Bahawalpur Bypass Chowk, Multan")},
- {no:"3",short:"Hassan Parwana",name:"Opposite Zaib-un-Nisa Park, Hassan Parwana Road",tel:"0304-7383000",wa:"923047383000",map:dir("Zaib-un-Nisa Park, Hassan Parwana Road, Multan")}
+ {no:"1",short:"Samejabad",name:"Near Sabzi Mandi, Samejabad",tel:"0308-7383000",wa:"923087383000",map:dir("https://maps.app.goo.gl/e3BCYRkVrWeVV4Ne7")},
+ {no:"2",short:"Bahawalpur Bypass",name:"Opposite Total Pump, Near Bahawalpur Bypass Chowk",tel:"0309-7383000",wa:"923097383000",map:dir("https://maps.app.goo.gl/Jae9ncKZv852qaFm6")},
+ {no:"3",short:"Hassan Parwana",name:"Opposite Zaib-un-Nisa Park, Hassan Parwana Road",tel:"0304-7383000",wa:"923047383000",map:dir("https://maps.app.goo.gl/UdBwJZTQN4MfhG5B6")}
 ];
 var SOCIAL=[["Facebook","https://www.facebook.com/crustioofficial"],["Instagram","https://www.instagram.com/crustioofficial"],["TikTok","https://www.tiktok.com/@crustioofficial"],["Snapchat","https://snapchat.com/t/s0azxFFi"]];
 /* Order timing: 4:00 PM to 1:00 AM (Pakistan time). Set ENFORCE to false to allow orders at any hour. */
