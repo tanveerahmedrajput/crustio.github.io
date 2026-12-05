@@ -51,7 +51,7 @@ var SOCIAL=[["Facebook","https://www.facebook.com/crustioofficial"],["Instagram"
 var OPEN_H=16,CLOSE_H=1,ENFORCE=true,HRS="4:00 PM – 1:00 AM";
 var POP=["Crown Crust","Malai Boti","Double Decker","Tortilla Wrap"];
 /* Estimated times shown to the customer. Edit the text here. */
-var ETA={"Delivery":"35–45 min","Pick-Up":"15–20 min"};
+var ETA={"Delivery":"35–45 min","Pick-Up":"20–25 min"};
 var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 /* Extras (add-ons). p = fixed price, or a price per pizza size. */
 var EX_PIZZA=[{n:"Extra Topping (Chicken & Cheese)",p:{Small:100,Medium:150,Large:200}}];
