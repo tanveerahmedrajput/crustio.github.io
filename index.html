@@ -67,10 +67,10 @@
     <div class="hdots" id="hd"></div>
   </section>
   <div class="cwrap"><nav class="cbar" id="cbar" aria-label="Browse categories"></nav><button class="cn" id="cnx" aria-label="Scroll categories"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="search"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><input id="q" type="search" placeholder="Search for Zinger, Fajita, Pasta" aria-label="Search the menu"><button id="qg" aria-label="Go to first result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="search"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div class="sin"><input id="q" type="search" placeholder="" aria-label="Search the menu: for example Zinger, Fajita, Pasta"><div class="hint" id="qh" aria-hidden="true"><span id="qhs">Search for Zinger</span></div></div><button id="qg" aria-label="Go to first result"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   <section id="pop"><div class="sech"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2s5 4.5 5 9.5a5 5 0 01-10 0c0-1.7.7-3 1.6-4C9 9 10 10 11 10c0-3 1-5.5 1-8z"/></svg><h2>Popular Items<small>Most ordered right now</small></h2></div><div class="grid" id="pg"></div></section>
   <div id="mn"></div><p class="none" id="none" hidden>No items match your search.</p>
-  <section class="bsec" id="branches"><h2>Our Branches</h2><p>Tap Map &amp; Directions to open Google Maps with the route to the branch.</p><div class="bg" id="bg"></div></section>
+  <section class="bsec" id="branches"><h2>Our Branches</h2><p>Tap Map to open Google Maps with the route to the branch.</p><div class="bg" id="bg"></div></section>
 </main>
 
 <footer>
@@ -78,7 +78,7 @@
   <div class="wrap">
     <div class="fg">
       <div><img class="lg" src="images/logo.webp" alt="CRUSTIO Pizza &amp; Burger House" width="170" height="170"><p>Crave it. Taste it. Love it.</p><p style="margin-top:8px">Dine in, delivery, take away and birthday celebrations at all 3 branches.</p><div style="margin-top:10px" id="soc"></div></div>
-      <div><h4>Branches</h4><div id="fb"></div></div>
+      <div><h4>Your Branch</h4><div id="fb"></div></div>
       <div><h4>Order Timing</h4><div id="tm"></div></div>
     </div>
     <div class="legal"><span>&copy; 2026 CRUSTIO Pizza &amp; Burger House. All rights reserved.</span><span>crustio.co</span></div>
@@ -93,6 +93,7 @@
   <div class="mh"><img src="images/logo.webp" alt="CRUSTIO" width="140" height="140"></div>
   <div class="mb"><h2>Select Your Order Type</h2>
     <div class="seg" id="seg"><button class="on" data-t="Delivery">Delivery</button><button data-t="Pick-Up">Pick-Up</button></div>
+    <p class="eta" id="eta"></p>
     <p id="otq">Please select your branch</p><div class="brs" id="brs"></div></div>
   <button class="sel" id="otgo">Select</button>
 </div></div>
