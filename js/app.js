@@ -130,9 +130,9 @@ var CAT=[["pizzas","Pizzas","Love at first slice",F+"chicken-tikka.webp",[F+"cro
  ["pasta","Pasta","Eat pasta, run fasta",F+"crispy-pasta.webp",[F+"crispy-pasta.webp",F+"special-pasta.webp"]],
  ["sandwiches","Sandwiches","Stacked to share",F+"signature-sandwich.webp",[F+"signature-sandwich.webp",F+"mexican-sandwich.webp"]],
  ["appetizers","Appetizers","Sides and snacks",F+"french-fries.webp",[F+"french-fries.webp",F+"tortilla-wrap.webp"]],
+ ["beverages","Beverages","Stay chilled","images/drinks/cola-300.webp",["images/drinks/cola-15l.webp","images/drinks/water-15l.webp"]],
  ["limited","Limited Time Deals","40 deals from Rs 1,000",F+"zinger-burger.webp",[F+"tortilla-wrap.webp",F+"crispy-wings.webp"]],
- ["deals","Deals","Better together",F+"zinger-burger.webp",[F+"zinger-burger.webp",F+"chicken-fajita.webp"]],
- ["beverages","Beverages","Stay chilled","images/drinks/cola-300.webp",["images/drinks/cola-15l.webp","images/drinks/water-15l.webp"]]];
+ ["deals","Deals","Better together",F+"zinger-burger.webp",[F+"zinger-burger.webp",F+"chicken-fajita.webp"]]];
 var SZ=["Small","Medium","Large"],items=[],one=function(p){return[{l:"",p:p}]};
 function add1(c,n,d,o,img,x){var it={id:items.length,cat:c,name:n,desc:d||"",opts:o,img:img};for(var k in x)it[k]=x[k];items.push(it)}
 PIZZAS.forEach(function(p){add1("pizzas",p.n,p.d,p.p.map(function(v,j){return v?{l:SZ[j],p:v}:null}).filter(Boolean),F+p.i+".webp",{ex:EX_PIZZA,si:1})});
@@ -191,7 +191,10 @@ function etaText(){return(mode==="Delivery"?"Estimated delivery time: ":"Estimat
 function top(){$("#pm").textContent=mode;$("#pb").textContent=B[br].short;$("#pt").textContent=B[br].tel;$("#ph").href="tel:"+B[br].tel.replace(/-/g,"");footBranch();if(cart)sync()}
 $("#seg").onclick=function(e){if(e.target.dataset.t){mode=e.target.dataset.t;brs()}};
 $("#brs").onclick=function(e){var b=e.target.closest("[data-b]");if(b){br=+b.dataset.b;brs()}};
-$("#otgo").onclick=function(){ST("cr_ot",mode+"|"+br,1);closeOv("#ot");top()};
+$("#otgo").onclick=function(){ST("cr_ot",mode+"|"+br,1);closeOv("#ot");top();promo()};
+/* giveaway pop-up: once each time the website opens, after branch selection */
+var promoDone=0;function promo(){if(!promoDone){promoDone=1;openOv("#promo")}}
+$("#promo").onclick=function(e){if(e.target===this||e.target.closest("#promox"))closeOv("#promo")};
 $("#pbr").onclick=function(){brs();openOv("#ot")};
 
 /* ===== item sheet ===== */
@@ -257,7 +260,7 @@ document.addEventListener("click",function(e){var t=e.target,pl=t.closest(".plus
  if(pl){var it=items[+cd.dataset.id];if(it.opts.length>1||it.ex)openSheet(it.id);else{add(it.id,0,1);pl.classList.remove("pop");void pl.offsetWidth;pl.classList.add("pop")}}
  else if(cd&&!t.closest("#shm"))openSheet(+cd.dataset.id);
  else if(g){e.preventDefault();jump(g.dataset.go)}});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("#dc").classList.contains("show"))closeCart();else if($("#sht").classList.contains("show"))closeOv("#sht");else if(ST("cr_ot",null,1))closeOv("#ot")}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("#promo").classList.contains("show"))closeOv("#promo");else if($("#dc").classList.contains("show"))closeCart();else if($("#sht").classList.contains("show"))closeOv("#sht");else if(ST("cr_ot",null,1))closeOv("#ot")}
  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".card,.u")){e.preventDefault();e.target.click()}});
 
 /* ===== branches section + footer ===== */
@@ -287,5 +290,5 @@ if(document.readyState==="complete")setTimeout(hide,500);else addEventListener("
 
 /* ===== start ===== */
 var lastOpen=isOpen();hoursBar();setInterval(function(){hoursBar();var o=isOpen();if(o!==lastOpen){lastOpen=o;if(step==="cart")sync()}},60000);
-brs();top();sync();if(!saved)openOv("#ot");
+brs();top();sync();if(!saved)openOv("#ot");else promo();
 })();

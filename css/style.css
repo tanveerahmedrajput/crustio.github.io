@@ -164,3 +164,7 @@ footer{position:relative;margin-top:80px;padding:104px 0 34px;background:#000;co
 .ph img.drink,.shi img.drink{object-fit:contain;background:#fff}.th img{background:#fff}
 #c-beverages .ban h2{font-size:clamp(32px,9vw,150px)}
 @media(max-width:760px){.hdots{bottom:0;transform-origin:bottom}.hdots b{height:4px}}
+
+/* giveaway pop-up */
+.pm{position:relative;margin:auto;width:min(92vw,80vh,560px)}.pm img{display:block;width:100%;height:auto;border-radius:18px}
+.pm button{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:2px solid #000;background:#fff;color:#000;font-size:18px;font-weight:700;cursor:pointer;z-index:1}
