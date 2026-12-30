@@ -39,6 +39,54 @@ var DEALS=[
  {g:"Family Deals",note:"Available flavours in deals: Chicken Tikka & Chicken Fajita.",items:[["Family Deal 1",["1 large pizza","1 medium pizza","1 small pizza","1.5 litre drink"],2250,"family1"],["Family Deal 2",["1 large pizza","4 junior burgers","1.5 litre drink"],2250,"family2"]]},
  {g:"Birthday Deal",note:"Available flavours in deals: Chicken Tikka & Chicken Fajita.",items:[["Birthday Deal",["2 large pizzas","6 junior burgers","1 pound cake","2 × 1.5 litre drinks","Free decor"],5000,"birthday"]]}
 ];
+/* Limited Time Deals: [price, items]. Deal number = position in the list. */
+var LTD=[
+ [1000,["1 Junior Zinger", "1 Half Loaded Fries", "1 Crispy Wings (6 pcs)"]],
+ [1000,["1 Tortilla Wrap", "1 Zinger Burger", "1 Nuggets (6 pcs)"]],
+ [1000,["1 Signature Sandwich", "1 Zinger Burger"]],
+ [1000,["2 Tortilla Wraps", "1 Half French Fries"]],
+ [1000,["12 Crispy Wings", "1 Half Loaded Fries"]],
+ [1000,["1 Full Crispy Pasta", "1 Half Loaded Fries"]],
+ [1000,["1 Small Malai Boti Pizza", "1 Small Peri Peri Pizza"]],
+ [1000,["12 Crispy Wings", "1 Tortilla Wrap"]],
+ [1000,["2 Zinger Burgers", "1 Full French Fries"]],
+ [1000,["2 Junior Zingers", "1 Half Loaded Fries"]],
+ [1000,["1 Full Loaded Fries", "1 Tortilla Wrap"]],
+ [1000,["4 Chicken Patty Burgers"]],
+ [1000,["2 Double Decker Burgers"]],
+ [1020,["1 Tortilla Wrap", "1 Crispy Wings (6 pcs)", "1 Nuggets (6 pcs)", "1 Buddy Drink"]],
+ [1020,["1 Zinger Burger", "1 Full Crispy Pasta", "1 Buddy Drink"]],
+ [1020,["1 Mexican Sandwich", "1 Chicken Patty Burger", "1 Buddy Drink"]],
+ [1020,["1 Mexican Sandwich", "1 Nuggets (6 pcs)", "1 Buddy Drink"]],
+ [1030,["1 Double Decker Burger", "1 Half Crispy Pasta", "1 Liter Drink"]],
+ [1030,["1 Tower Burger", "1 Half Special Pasta", "1 Liter Drink"]],
+ [1030,["1 Full Loaded Fries", "1 Crispy Wings (6 pcs)", "1 Liter Drink"]],
+ [1030,["1 Oven Baked Wings (6 pcs)", "1 Nuggets (6 pcs)", "1 Full French Fries", "1 Liter Drink"]],
+ [1030,["1 Tortilla Wrap", "1 Chicken Patty Burger", "1 Nuggets (6 pcs)", "1 Liter Drink"]],
+ [1030,["3 Junior Burgers", "1 Liter Drink"]],
+ [1030,["2 Tower Burgers", "1 Liter Drink"]],
+ [1030,["3 CRUSTIO Special Burgers", "1 Liter Drink"]],
+ [1030,["2 Oven Baked Wings (6 pcs each)", "1 Half French Fries", "1 Liter Drink"]],
+ [1050,["1 Signature Sandwich", "1 Half Loaded Fries"]],
+ [1050,["3 Zinger Burgers"]],
+ [1050,["1 Small Malai Boti Pizza", "1 Zinger Burger", "1 Half French Fries"]],
+ [1050,["1 Tower Burger", "1 Tortilla Wrap", "1 Half French Fries"]],
+ [1080,["1 Medium Malai Boti Pizza", "1 Liter Drink"]],
+ [1100,["1 Medium Chicken Tikka/Fajita Pizza", "1 Zinger Burger"]],
+ [1100,["1 Small Malai Boti Pizza", "1 Full Crispy Pasta"]],
+ [1100,["1 Small Supreme Pizza", "1 Full Loaded Fries"]],
+ [1100,["1 Double Decker Burger", "1 Tortilla Wrap", "1 Half French Fries"]],
+ [1150,["1 Medium Chicken Tikka/Fajita Pizza", "1 Tortilla Wrap"]],
+ [1150,["1 Tortilla Wrap", "1 Nuggets (6 pcs)", "1 Crispy Wings (6 pcs)", "1 Half French Fries"]],
+ [1200,["3 Small Chicken Tikka/Fajita Pizzas"]],
+ [1200,["3 Tortilla Wraps"]],
+ [1200,["12 Crispy Wings", "1 Half Loaded Fries"]]
+];
+/* Beverages: each size is [label, price, image]. */
+var DRINKS=[
+ ["Cola Next","Chilled soft drink",[["Buddy (300 ml)",70,"cola-300"],["1 Liter",130,"cola-1l"],["1.5 Liter",160,"cola-15l"]]],
+ ["Mineral Water","Bottled drinking water",[["Half Liter",50,"water-half"],["1.5 Liter",100,"water-15l"]]]
+];
 /* Branches. map = Google Maps directions link (opens the route from the visitor's location). */
 function dir(q){return "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination="+encodeURIComponent(q)}
 var BRANCHES=[
@@ -82,7 +130,9 @@ var CAT=[["pizzas","Pizzas","Love at first slice",F+"chicken-tikka.webp",[F+"cro
  ["pasta","Pasta","Eat pasta, run fasta",F+"crispy-pasta.webp",[F+"crispy-pasta.webp",F+"special-pasta.webp"]],
  ["sandwiches","Sandwiches","Stacked to share",F+"signature-sandwich.webp",[F+"signature-sandwich.webp",F+"mexican-sandwich.webp"]],
  ["appetizers","Appetizers","Sides and snacks",F+"french-fries.webp",[F+"french-fries.webp",F+"tortilla-wrap.webp"]],
- ["deals","Deals","Better together",F+"zinger-burger.webp",[F+"zinger-burger.webp",F+"chicken-fajita.webp"]]];
+ ["limited","Limited Time Deals","40 deals from Rs 1,000",F+"zinger-burger.webp",[F+"tortilla-wrap.webp",F+"crispy-wings.webp"]],
+ ["deals","Deals","Better together",F+"zinger-burger.webp",[F+"zinger-burger.webp",F+"chicken-fajita.webp"]],
+ ["beverages","Beverages","Stay chilled","images/drinks/cola-300.webp",["images/drinks/cola-15l.webp","images/drinks/water-15l.webp"]]];
 var SZ=["Small","Medium","Large"],items=[],one=function(p){return[{l:"",p:p}]};
 function add1(c,n,d,o,img,x){var it={id:items.length,cat:c,name:n,desc:d||"",opts:o,img:img};for(var k in x)it[k]=x[k];items.push(it)}
 PIZZAS.forEach(function(p){add1("pizzas",p.n,p.d,p.p.map(function(v,j){return v?{l:SZ[j],p:v}:null}).filter(Boolean),F+p.i+".webp",{ex:EX_PIZZA,si:1})});
@@ -91,10 +141,12 @@ PASTA.forEach(function(b){add1("pasta",b[0],b[1],[{l:"Half",p:b[2]},{l:"Full",p:
 SANDS.forEach(function(b){add1("sandwiches",b[0],b[1],one(b[2]),F+b[3]+".webp")});
 APPS.forEach(function(b){add1("appetizers",b[0],b[1],b[3]?[{l:"Half",p:b[2]},{l:"Full",p:b[3]}]:one(b[2]),F+b[4]+".webp")});
 DEALS.forEach(function(g){g.items.forEach(function(d){var di=d[3]?"images/deals/"+d[3]+".webp":"";add1("deals",d[0],d[1].join(", "),one(d[2]),di||"images/logo.webp",{grp:g.g,note:g.note,lines:d[1],dimg:di})})});
+LTD.forEach(function(d,i){var pz=d[1].join(" ").indexOf("Tikka/Fajita")>-1;add1("limited","Deal "+(i+1),d[1].join(", "),pz?[{l:"Chicken Tikka",p:d[0]},{l:"Fajita",p:d[0]}]:one(d[0]),"images/logo.webp",{lines:d[1],ltd:1,si:1,same:1})});
+DRINKS.forEach(function(b){add1("beverages",b[0],b[1],b[2].map(function(s){return{l:s[0],p:s[1],img:"images/drinks/"+s[2]+".webp"}}),"images/drinks/"+b[2][0][2]+".webp",{drink:1})});
 items.forEach(function(it){it.pop=POP.indexOf(it.name)>-1});
 var minP=function(it){return Math.min.apply(0,it.opts.map(function(o){return o.p}))};
-function media(it){if(it.dimg)return'<img src="'+it.dimg+'" alt="'+esc(it.name+" - "+it.desc)+'" width="900" height="900" loading="lazy">';if(it.lines)return'<div class="dealbox"><b>'+esc(it.name)+'</b><ul>'+it.lines.map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+"</ul></div>";return'<img src="'+it.img+'" alt="'+esc(it.name)+'" width="640" height="640" loading="lazy">'}
-function card(it,rv){return'<article class="card'+(rv?" rv":"")+'" data-id="'+it.id+'" tabindex="0"><div class="ph">'+(it.pop?'<span class="tag">POPULAR</span>':"")+media(it)+'<button class="plus" aria-label="Add '+esc(it.name)+' to cart">'+IC.plus+'</button></div><h3>'+esc(it.name)+'</h3><p class="d">'+esc(it.desc)+'</p><div class="pr">'+(it.opts.length>1?"From ":"")+rs(minP(it))+"</div></article>"}
+function media(it,oi){if(it.ltd)return'<div class="dealbox ltd"><b>'+esc(it.name)+'</b><span>Rs '+it.opts[0].p.toLocaleString("en-US")+'</span></div>';if(it.drink)return'<img class="drink" src="'+it.opts[oi||0].img+'" alt="'+esc(it.name)+'" width="640" height="640" loading="lazy">';if(it.dimg)return'<img src="'+it.dimg+'" alt="'+esc(it.name+" - "+it.desc)+'" width="900" height="900" loading="lazy">';if(it.lines)return'<div class="dealbox"><b>'+esc(it.name)+'</b><ul>'+it.lines.map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+"</ul></div>";return'<img src="'+it.img+'" alt="'+esc(it.name)+'" width="640" height="640" loading="lazy">'}
+function card(it,rv){return'<article class="card'+(rv?" rv":"")+(it.ltd?" ltdc":"")+'" data-id="'+it.id+'" tabindex="0"><div class="ph">'+(it.pop?'<span class="tag">POPULAR</span>':"")+media(it)+'<button class="plus" aria-label="Add '+esc(it.name)+' to cart">'+IC.plus+'</button></div><h3>'+esc(it.name)+'</h3><p class="d">'+esc(it.desc)+'</p><div class="pr">'+(it.opts.length>1&&!it.same?"From ":"")+rs(minP(it))+"</div></article>"}
 
 /* ===== render menu ===== */
 $("#pg").innerHTML=POP.map(function(n){return card(items.filter(function(i){return i.name===n})[0])}).join("");
@@ -122,7 +174,7 @@ $("#tp").onclick=function(){scrollTo({top:0,behavior:"smooth"})};
 $("#q").oninput=function(){var q=this.value.trim().toLowerCase();$$(".card").forEach(function(c){var it=items[c.dataset.id];c.hidden=!!q&&(it.name+" "+it.desc).toLowerCase().indexOf(q)<0});$$(".cat").forEach(function(s){s.hidden=!!q&&!$$(".card:not([hidden])",s).length});$("#pop").hidden=!!q;$("#none").hidden=!q||!!$$("#mn .card:not([hidden])").length;$$(".dg").forEach(function(g){var n=g.nextElementSibling;g.hidden=n&&!$$(".card:not([hidden])",n).length})};
 $("#qg").onclick=function(){var c=$("#mn .card:not([hidden])");if(c)scrollTo({top:c.getBoundingClientRect().top+scrollY-120,behavior:"smooth"})};
 
-(function(){var H=["Zinger","Fajita","Pasta","Malai Boti","Tortilla Wrap","Deals"],i=0,s=$("#qhs"),q=$("#q");function set(){s.textContent="Search for "+H[i]}set();
+(function(){var H=["Zinger","Fajita","Pasta","Malai Boti","Tortilla Wrap","Deals","Cola Next"],i=0,s=$("#qhs"),q=$("#q");function set(){s.textContent="Search for "+H[i]}set();
  s.addEventListener("animationiteration",function(){i=(i+1)%H.length;set()});
  q.addEventListener("input",function(){$("#qh").hidden=!!q.value})})();
 
@@ -147,13 +199,13 @@ var sel={};
 function exP(it,e,oi){return typeof e.p==="number"?e.p:(e.p[it.opts[oi].l]||0)}
 function exSum(it,oi,ex){return(ex||[]).reduce(function(a,i){return a+exP(it,it.ex[i],oi)},0)}
 function sheet(){var it=items[sel.id],o=it.opts[sel.oi],u=o.p+exSum(it,sel.oi,sel.ex),sc=$("#shm").scrollTop;
- $("#shm").innerHTML='<button class="x" data-close aria-label="Close">'+IC.x+'</button><div class="shi'+(it.dimg?" sq":"")+'">'+media(it)+'</div><div class="shb"><h3>'+esc(it.name)+"</h3>"+(it.lines&&!it.dimg?"":"<p>"+esc(it.desc)+"</p>")
+ $("#shm").innerHTML='<button class="x" data-close aria-label="Close">'+IC.x+'</button><div class="shi'+(it.dimg?" sq":"")+'">'+media(it,sel.oi)+'</div><div class="shb"><h3>'+esc(it.name)+"</h3>"+(it.ltd?'<ul class="ltdl">'+it.lines.map(function(l){return"<li>"+esc(l)+"</li>"}).join("")+"</ul>":it.lines&&!it.dimg?"":"<p>"+esc(it.desc)+"</p>")
  +(it.opts.length>1?'<div class="opts" role="radiogroup">'+it.opts.map(function(x,i){return'<button class="opt'+(i===sel.oi?" on":"")+'" role="radio" aria-checked="'+(i===sel.oi)+'" data-o="'+i+'">'+x.l+"<small>"+rs(x.p)+"</small></button>"}).join("")+"</div>":"")
  +(it.ex?'<div class="xg"><div class="xh"><b>Add Ons</b><span>Optional</span></div>'+it.ex.map(function(e,i){var on=sel.ex.indexOf(i)>-1;return'<button class="xo'+(on?" on":"")+'" role="checkbox" aria-checked="'+on+'" data-x="'+i+'"><i></i><span>'+esc(e.n)+"</span><b>+"+rs(exP(it,e,sel.oi))+"</b></button>"}).join("")+"</div>":"")
  +(it.si?'<div class="si"><label for="spi">Special Instructions</label><textarea id="spi" maxlength="500" rows="3" placeholder="Please enter instructions about this item">'+esc(sel.sp)+'</textarea><small id="spc">'+sel.sp.length+"/500</small></div>":"")
  +'<div class="shf"><div class="q"><button data-s="-1" aria-label="Less">'+IC.minus+"</button><b>"+sel.q+'</b><button data-s="1" aria-label="More">'+IC.plus.replace(/20/g,"16")+'</button></div><button class="addb" data-addsel>Add to cart · '+rs(u*sel.q)+"</button></div></div>";
  $("#shm").scrollTop=sc}
-function it0(id){var o=items[id].opts;return o.length>2?1:0}
+function it0(id){var o=items[id].opts;return o.length>2&&!items[id].drink?1:0}
 function openSheet(id){sel={id:id,oi:it0(id),q:1,ex:[],sp:""};sheet();$("#shm").scrollTop=0;openOv("#sht")}
 $("#sht").onclick=function(e){var t=e.target;if(t===this||t.closest("[data-close]"))return closeOv("#sht");var o=t.closest("[data-o]"),s=t.closest("[data-s]"),x=t.closest("[data-x]");if(o){sel.oi=+o.dataset.o;sheet()}else if(x){var k=+x.dataset.x,pos=sel.ex.indexOf(k);if(pos<0)sel.ex.push(k);else sel.ex.splice(pos,1);sheet()}else if(s){sel.q=Math.max(1,sel.q+ +s.dataset.s);sheet()}else if(t.closest("[data-addsel]")){add(sel.id,sel.oi,sel.q,sel.ex,sel.sp);closeOv("#sht")}};
 $("#sht").addEventListener("input",function(e){if(e.target.id==="spi"){sel.sp=e.target.value;$("#spc").textContent=sel.sp.length+"/500"}});
@@ -165,10 +217,10 @@ function unit(c){var it=items[c.id];return it.opts[c.oi].p+exSum(it,c.oi,c.ex)}
 function exNames(c){var it=items[c.id];return c.ex.map(function(i){return it.ex[i].n})}
 function total(){return cart.reduce(function(a,c){return a+unit(c)*c.q},0)}
 function count(){return cart.reduce(function(a,c){return a+c.q},0)}
-function thumb(it){return'<img src="'+it.img+'" alt="" width="56" height="56">'}
+function thumb(it,oi){return'<img src="'+(it.opts[oi].img||it.img)+'" alt="" width="56" height="56">'}
 var UP=items.filter(function(i){return i.cat==="appetizers"});
 function sync(){var n=count(),t=total();if(!cart.length)step="cart";$("#cc").textContent=n;$("#cc").classList.toggle("on",n>0);$("#vn").textContent=n;$("#vt").firstChild.nodeValue=rs(t)+" ";$("#vc").classList.toggle("on",n>0);
- $("#db").innerHTML=(cart.length?cart.map(function(c,i){var it=items[c.id],o=it.opts[c.oi];return'<div class="ci"><div class="th">'+thumb(it)+'</div><div class="in2"><b>'+esc(it.name)+"</b><small>"+(o.l?o.l+" · ":"")+rs(unit(c))+'</small>'+(c.ex.length?'<small class="xl">+ '+esc(exNames(c).join(", "))+"</small>":"")+(c.sp?'<small class="xl">Note: '+esc(c.sp)+"</small>":"")+'</div><div class="q"><button data-q="'+i+'" data-d="-1" aria-label="'+(c.q===1?"Remove":"Less")+'" '+(c.q===1?'class="tr2"':"")+">"+(c.q===1?IC.trash:IC.minus)+"</button><b>"+c.q+'</b><button data-q="'+i+'" data-d="1" aria-label="More">'+IC.plus.replace(/20/g,"16")+"</button></div></div>"}).join(""):'<p style="text-align:center;color:#999;padding:30px 0">Your cart is empty.</p>')+'<button class="more" data-more>+ Add more items</button><div class="uph"><span>Popular with your order</span><span class="upn"><button data-u="-1" aria-label="Previous">‹</button><button data-u="1" aria-label="Next">›</button></span></div><div class="up" id="up">'+UP.map(function(i){return'<div class="u" data-up="'+i.id+'" role="button" tabindex="0"><div class="t"><img src="'+i.img+'" alt=""><i>'+IC.plus.replace(/20/g,"12")+"</i></div>"+esc(i.name)+"<b>"+rs(minP(i))+"</b></div>"}).join("")+"</div>";
+ $("#db").innerHTML=(cart.length?cart.map(function(c,i){var it=items[c.id],o=it.opts[c.oi];return'<div class="ci"><div class="th">'+thumb(it,c.oi)+'</div><div class="in2"><b>'+esc(it.name)+"</b><small>"+(o.l?o.l+" · ":"")+rs(unit(c))+'</small>'+(c.ex.length?'<small class="xl">+ '+esc(exNames(c).join(", "))+"</small>":"")+(c.sp?'<small class="xl">Note: '+esc(c.sp)+"</small>":"")+'</div><div class="q"><button data-q="'+i+'" data-d="-1" aria-label="'+(c.q===1?"Remove":"Less")+'" '+(c.q===1?'class="tr2"':"")+">"+(c.q===1?IC.trash:IC.minus)+"</button><b>"+c.q+'</b><button data-q="'+i+'" data-d="1" aria-label="More">'+IC.plus.replace(/20/g,"16")+"</button></div></div>"}).join(""):'<p style="text-align:center;color:#999;padding:30px 0">Your cart is empty.</p>')+'<button class="more" data-more>+ Add more items</button><div class="uph"><span>Popular with your order</span><span class="upn"><button data-u="-1" aria-label="Previous">‹</button><button data-u="1" aria-label="Next">›</button></span></div><div class="up" id="up">'+UP.map(function(i){return'<div class="u" data-up="'+i.id+'" role="button" tabindex="0"><div class="t"><img src="'+i.img+'" alt=""><i>'+IC.plus.replace(/20/g,"12")+"</i></div>"+esc(i.name)+"<b>"+rs(minP(i))+"</b></div>"}).join("")+"</div>";
  var f="";
  if(cart.length){
   if(step==="branch"){
